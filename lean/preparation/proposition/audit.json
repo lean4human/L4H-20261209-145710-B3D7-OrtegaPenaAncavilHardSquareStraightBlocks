@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inequality includes length three and every greater length of either parity. The article proves the length-two case in Corollary 4.2.",
+      "clause": "width-and-nonexistence",
+      "conclusion": "The proposition affirms the nonexistence extension of Corollary 4.2 for every permitted width. A proof excludes each proposed family through the blocked face.",
+      "definitions": "HasFamily packages a single analytic family with the face equations and specialization. The blocked function is the straight-block extension of the four-corner product.",
+      "dependencies": "Question 5.2 fixes the extension being asked for. Corollary 4.2 provides the nonexistence conclusion, common support and nonzero corner factors.",
+      "hypotheses": "The width, corner units, openness and connectedness bind outside the negation. The remaining requirements bind the family under the negation.",
+      "nonvacuity": "The width k = 3, four corner units equal to one and Ω = ℂ meet the outer hypotheses. The all-empty face then has weight one.",
+      "quantifiers": "The outer quantifiers range over all natural k with 3 ≤ k, four arbitrary complex units, and every connected open Ω in ℂ.",
+      "scope_and_credit": "Ortega and Peña-Ancavil posed the question and proved the two-site result. The fixed TrureTuring declaration proves the straight horizontal range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The word rule compares consecutive positions within one word. The terminal and initial sites of neighboring blocks are compared by the separate seam rule.",
+      "clause": "block-alphabet-and-face-order",
+      "conclusion": "The alphabet consists of all internally admissible horizontal occupations. The order of the four weight arguments is the top row followed by the bottom row.",
+      "definitions": "Word k uses Boolean occupations and compares a pair when the second index is one greater than the first. Weight takes four ordered words to a complex number.",
+      "dependencies": "The ordered array convention is in §2.1. The two-site alphabet 00, 01 and 10 in §4.1 fixes the horizontal geometry that is extended here.",
+      "hypotheses": "Each word represents one contiguous horizontal run and satisfies internal exclusion before a face is tested for seam and vertical compatibility.",
+      "nonvacuity": "The all-zero word and every singly occupied word belong to the alphabet for every permitted width, so the four-slot face index set is nonempty.",
+      "quantifiers": "Each word is a function on Fin k. The nearest-neighbor condition ranges over every index pair, and every face slot ranges over the same subtype.",
+      "scope_and_credit": "The length-k alphabet is the straight horizontal interpretation of the larger-block clause posed by the article’s two authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The seam is oriented. Simultaneously occupied terminal and initial sites across it are excluded, even when swapping the two words gives a legal seam.",
+      "clause": "face-support",
+      "conclusion": "These checks describe the legal 2 by 2k binary rectangles. Supported assigns zero to every illegal face and permits zeros on legal faces.",
+      "definitions": "H tests the last bit on the left against the first on the right. V tests aligned bits. FaceSupport conjoins H(a,b), H(c,d), V(a,c) and V(b,d).",
+      "dependencies": "Section 4.1 defines the two placement rules on printed p. 18. Corollary 4.2 specifies vanishing off F on printed p. 19.",
+      "hypotheses": "Every block already satisfies internal exclusion. Each value of W on Ω × Ω must vanish outside this common admissible face set.",
+      "nonvacuity": "The all-empty face is legal. Two vertically stacked words with the same occupied position exhibit a violation of the vertical test.",
+      "quantifiers": "Both row seams are checked. Each vertical comparison ranges over all k aligned sites, and Supported ranges over every four-word face.",
+      "scope_and_credit": "The article’s corollary uses F in all three positions. The first question of 5.2 instead specifies the vertical edge rule F_V for the intertwiners.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty corner word gives exponent zero. Several separated occupied sites in a single word are all counted, and the illegal-face branch is always zero.",
+      "clause": "blocked-weight",
+      "conclusion": "On F_k the value is the prescribed product of the four powers. Off F_k the value is zero, as in the article’s convention for face weights.",
+      "definitions": "The sum of Boolean values over Fin k counts occupied sites. The blocked function raises each corner factor to the occupation count of its assigned word.",
+      "dependencies": "Eq. (4.1) gives the product by occupancy counts. Immediately afterward §4.1 identifies the regrouped activity as ABCD on a periodic lattice.",
+      "hypotheses": "The nonzero branch uses FaceSupport and the four factors follow the fixed top-left, top-right, bottom-left and bottom-right ordering.",
+      "nonvacuity": "The all-empty face has weight one. Each legal face receives a nonzero product since all four factors are units and the exponents are natural numbers.",
+      "quantifiers": "The four corner factors are arbitrary complex units. The product rule applies to all legal ordered faces and zero is specified for all others.",
+      "scope_and_credit": "This extends the authors’ blocked hard-square weight by counting occupations throughout each longer horizontal block.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The family conditions use only points in Ω and pairs in Ω × Ω. A family defined there can be extended arbitrarily outside the product for Lean’s total function type.",
+      "clause": "common-support-and-holomorphy",
+      "conclusion": "Hartogs’ theorem gives joint holomorphy on Ω × Ω from separate holomorphy of each entry. Restriction of a jointly holomorphic entry gives the two slice conditions.",
+      "definitions": "Supported gives the off-support zeros. On the open complex domain, DifferentiableOn ℂ expresses holomorphy in the varying parameter of a face entry.",
+      "dependencies": "Definition 2.2 on printed p. 5 gives joint holomorphy. Hartogs’ theorem gives the entrywise equivalence and Corollary 4.2 gives the common support.",
+      "hypotheses": "Both slice conditions use the same connected open Ω. Every weight in the spectral equation comes from this one family.",
+      "nonvacuity": "Constant entries satisfy the slice conditions. In particular, assigning the constant zero outside the allowed face set is compatible with holomorphy.",
+      "quantifiers": "One W is quantified. Each value on Ω × Ω is supported and both slice conditions apply to every face and every allowed fixed parameter.",
+      "scope_and_credit": "The article uses one two-parameter family and allows arbitrary dependence on the parameter pair subject to holomorphy and the stated identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The triple quantifiers permit q = p and q = r as well as triples with distinct parameters, and all six boundary words may repeat.",
+      "clause": "spectral-triples-and-scalar",
+      "conclusion": "EqAt holds at every ordered boundary with the same factor for the given triple. Choosing a witness at each triple gives a nowhere-zero factor on Ω cubed.",
+      "definitions": "P, Q and R are W(p,q), W(p,r) and W(q,r), respectively. A complex unit represents exactly a nonzero complex scalar.",
+      "dependencies": "Definition 2.2 gives the argument pairs and the scalar qualification. Eq. (2.2) places that single factor on the right-hand side.",
+      "hypotheses": "Definition 2.2 gives a nowhere-vanishing scalar factor depending on the spectral triple. It stipulates no regularity of that factor.",
+      "nonvacuity": "A constant family concentrated with value one on the all-empty face satisfies the triple identity with factor one before the specialization is imposed.",
+      "quantifiers": "For every ordered triple p,q,r in Ω the complex unit ρ is chosen before quantifying over all six boundary words.",
+      "scope_and_credit": "The single-family common-support form of the paper applies here. The mixed-support first question of 5.2 uses S(q,r) for the third weight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The test includes repeated heights and boundaries whose factors vanish because of admissibility. The formula is defined for every six-word assignment.",
+      "clause": "ordered-face-equation",
+      "conclusion": "The equality matches both sides of Eq. (2.2), including the P,Q,R order on the left and the R,Q,P order on the right.",
+      "definitions": "The left arrays are [f,g;a,b], [e,d;f,g], [d,c;g,b]. The right arrays are [e,g;f,a], [g,c;a,b], [e,d;g,c] with the right sum scaled by ρ.",
+      "dependencies": "Eq. (2.2) and Figure 1 on printed p. 5 give the ordered arrays. Section 4.1 supplies the interpretation of the internal blocked height.",
+      "hypotheses": "All face entries are complex numbers. The zero extension permits summing over the full height alphabet because an inadmissible face makes its term zero.",
+      "nonvacuity": "At the all-empty boundary the empty internal word gives three legal faces, so admissibility alone does not force both sums to vanish.",
+      "quantifiers": "For each fixed ordered boundary (a,b,c,d,e,f), both sums range over the full finite internal alphabet Word k.",
+      "scope_and_credit": "The face identity and scalar convention belong to the paper’s authors. The statement uses that identity for the straight-block alphabet.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two witnesses may coincide. A boundary limit alone supplies neither of the required membership witnesses in Ω.",
+      "clause": "specialization",
+      "conclusion": "The outer negation rules out an admissible family that meets the blocked hard-square weight at any ordered pair in its domain.",
+      "definitions": "HasFamily takes blocked A B C D as its target argument. W p r = target is the specialization of Definition 2.2 written as function equality.",
+      "dependencies": "Definition 2.2 defines passing through a face weight by an ordered pair in the domain. Corollary 4.2 applies it to the blocked weight.",
+      "hypotheses": "Both witnesses lie in the same connected open domain on which the common support, the holomorphic slice conditions and the spectral identities hold.",
+      "nonvacuity": "The blocked target has value one at the all-empty face, which rules out the zero family as a witness of the specialization condition.",
+      "quantifiers": "The same family has witnesses p and r in Ω. Equality of weight functions requires equality on every ordered four-word face.",
+      "scope_and_credit": "The specialization condition comes from Ortega and Peña-Ancavil. The fixed TrureTuring result has the same existential witnesses inside HasFamily.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "616c245c4f27676ab12ac819377e92ec224b7d63ac58a9ee0662e1d5d9197083",
+  "repository": "lean4human/L4H-20261209-145710-B3D7-OrtegaPenaAncavilHardSquareStraightBlocks",
+  "reviewer_operation": "site-review-jfD9UKD0_V1mBtvcfxYPw6QsGhR3zuw_Y-zAUSlUKT4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README specializes the final sentence of Question 5.2 to straight horizontal blocks of length at least three. The audit covers the full alphabet and face order, the two placement rules and zero extension, all four nonzero corner factors and their occupation powers, the connected open domain and holomorphy, both sides of Eq. (2.2) with the ordered spectral arguments and uniform scalar, and the specialization excluded by the nonexistence conclusion. These clauses represent the whole straight horizontal extension of Corollary 4.2 with the blocked face of Eq. (4.1).",
+  "source_digest": "f6051e28af73f311285ab66d57e4d909a1f73c001cbd1a3a4b34dcbfb433e149",
+  "target_id": "proposition"
+}

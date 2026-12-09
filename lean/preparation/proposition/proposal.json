@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does the nonexistence conclusion of Corollary 4.2 extend to straight horizontal blocks of every length \\(k\\ge 3\\)?",
+      "id": "width-and-nonexistence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (k : ℕ), 3 ≤ k → ∀ (A B C D : ℂˣ) (Ω : Set ℂ),\n    IsOpen Ω → IsConnected Ω →\n      ¬ StraightHardSquare.HasFamily k Ω (StraightHardSquare.blocked A B C D)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(S_k\\) be the binary words of length \\(k\\) with no consecutive ones. Write a blocked face \\([a,b;c,d]\\) with top row \\(a,b\\) and bottom row \\(c,d\\), where \\(a,b,c,d\\in S_k\\).",
+      "id": "block-alphabet-and-face-order",
+      "lean_fragment": "abbrev StraightHardSquare.Word (k : ℕ) :=\n  {w : Fin k → Bool //\n    ∀ i j : Fin k, j.val = i.val + 1 → ¬ (w i = true ∧ w j = true)}\n\nopen StraightHardSquare\n\nnoncomputable instance StraightHardSquare.wordFintype (k : ℕ) : Fintype (Word k) :=\n  Fintype.ofFinite _\n\n/-- Face weights with arguments in top-left, top-right, bottom-left, bottom-right order. -/\nabbrev StraightHardSquare.Weight (k : ℕ) := Word k → Word k → Word k → Word k → ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is admissible if the last bit of each left block and the first bit of the block to its right are never both one, and corresponding bits in each column of blocks are never both one. Write \\(F_k\\) for this set of faces",
+      "id": "face-support",
+      "lean_fragment": "def StraightHardSquare.H {k : ℕ} (s t : Word k) : Prop :=\n  ∀ i j : Fin k, i.val + 1 = k → j.val = 0 → ¬ (s.val i = true ∧ t.val j = true)\n\n/-- Vertical compatibility at each corresponding site. -/\ndef StraightHardSquare.V {k : ℕ} (s t : Word k) : Prop :=\n  ∀ i : Fin k, ¬ (s.val i = true ∧ t.val i = true)\n\n/-- The legal configurations of the two-by-`2k` rectangle. -/\ndef StraightHardSquare.FaceSupport {k : ℕ} (a b c d : Word k) : Prop :=\n  H a b ∧ H c d ∧ V a c ∧ V b d\n\n/-- Weights are zero outside the common support. -/\ndef StraightHardSquare.Supported {k : ℕ} (T : Weight k) : Prop :=\n  ∀ a b c d, ¬ FaceSupport a b c d → T a b c d = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For arbitrary \\(A,B,C,D\\in\\mathbb C^\\times\\), define the blocked hard-square weight by\n\\[\nQ_0[a,b;c,d]=A^{n(a)}B^{n(b)}C^{n(c)}D^{n(d)}\n\\quad\\text{on }F_k,\n\\]\nextended by zero outside \\(F_k\\).",
+      "id": "blocked-weight",
+      "lean_fragment": "def StraightHardSquare.occ {k : ℕ} (w : Word k) : ℕ :=\n  ∑ i : Fin k, (w.val i).toNat\n\n/-- The blocked hard-square weight of equation (4.1), extended by zero. -/\nnoncomputable def StraightHardSquare.blocked {k : ℕ} (A B C D : ℂˣ) : Weight k := by\n  classical\n  exact fun a b c d =>\n    if FaceSupport a b c d then\n      (A : ℂ) ^ occ a * (B : ℂ) ^ occ b * (C : ℂ) ^ occ c * (D : ℂ) ^ occ d\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every \\(W_{u,v}\\), with \\(u,v\\in\\Omega\\), vanishes outside \\(F_k\\). For each face its weight is holomorphic in \\(u\\) with \\(v\\) fixed and in \\(v\\) with \\(u\\) fixed.",
+      "id": "common-support-and-holomorphy",
+      "lean_fragment": "∃ W : ℂ → ℂ → Weight k,\n    (∀ u ∈ Ω, ∀ v ∈ Ω, Supported (W u v)) ∧\n    (∀ u ∈ Ω, ∀ a b c d : Word k,\n      DifferentiableOn ℂ (fun v => W u v a b c d) Ω) ∧\n    (∀ v ∈ Ω, ∀ a b c d : Word k,\n      DifferentiableOn ℂ (fun u => W u v a b c d) Ω) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every \\(p,q,r\\in\\Omega\\), use \\((P,Q,R)=(W_{p,q},W_{p,r},W_{q,r})\\). There must be one scalar \\(\\rho(p,q,r)\\in\\mathbb C^\\times\\) such that Eq. (2.2) holds for all ordered boundary heights \\(a,b,c,d,e,f\\in S_k\\).",
+      "id": "spectral-triples-and-scalar",
+      "lean_fragment": "(∀ p ∈ Ω, ∀ q ∈ Ω, ∀ r ∈ Ω,\n      ∃ ρ : ℂˣ, ∀ a b c d e f : Word k,\n        EqAt (W p q) (W p r) (W q r) ρ a b c d e f) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{g\\in S_k}P[f,g;a,b]\\,Q[e,d;f,g]\\,R[d,c;g,b]\n=\\rho\\sum_{g\\in S_k}R[e,g;f,a]\\,Q[g,c;a,b]\\,P[e,d;g,c].",
+      "id": "ordered-face-equation",
+      "lean_fragment": "def StraightHardSquare.EqAt {k : ℕ} (P Q R : Weight k) (ρ : ℂˣ) (a b c d e f : Word k) : Prop :=\n  (∑ g : Word k, P f g a b * Q e d f g * R d c g b) =\n    (ρ : ℂ) * (∑ g : Word k, R e g f a * Q g c a b * P e d g c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must it be impossible, on every connected open domain \\(\\Omega\\subseteq\\mathbb C\\), for a single analytic Yang–Baxter family on the common support \\(F_k\\) to have \\(W_{p_0,r_0}=Q_0\\) for some \\(p_0,r_0\\in\\Omega\\)?",
+      "id": "specialization",
+      "lean_fragment": "(∃ p ∈ Ω, ∃ r ∈ Ω, W p r = target)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f277a740da3d60b8e46d7dbd179ad0ab5fb7a625",
+  "reading": {
+    "en": {
+      "contribution": "The target gives the straight horizontal part of Question 5.2 as a universal nonexistence claim, with explicit face support, corner factors, holomorphy, spectral equations and specialization.",
+      "credit": "Gabriel Ortega and Eliecer Peña-Ancavil posed Question 5.2 and proved Corollary 4.2 for two-site blocks. TrureTuring contributors proved the straight-block extension in HardSquareStraightBlockObstruction.result at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "Blocking consecutive horizontal sites preserves the hard-square configuration weight. The question asks whether increasing the block length permits a single analytic family whose three Yang–Baxter weights use the common blocked support.",
+      "statement": "Does the nonexistence conclusion of Corollary 4.2 extend to straight horizontal blocks of every length \\(k\\ge 3\\)?\n\nLet \\(S_k\\) be the binary words of length \\(k\\) with no consecutive ones. Write a blocked face \\([a,b;c,d]\\) with top row \\(a,b\\) and bottom row \\(c,d\\), where \\(a,b,c,d\\in S_k\\). It is admissible if the last bit of each left block and the first bit of the block to its right are never both one, and corresponding bits in each column of blocks are never both one. Write \\(F_k\\) for this set of faces and \\(n(s)\\) for the number of ones in a word \\(s\\).\n\nFor arbitrary \\(A,B,C,D\\in\\mathbb C^\\times\\), define the blocked hard-square weight by\n\\[\nQ_0[a,b;c,d]=A^{n(a)}B^{n(b)}C^{n(c)}D^{n(d)}\n\\quad\\text{on }F_k,\n\\]\nextended by zero outside \\(F_k\\). Must it be impossible, on every connected open domain \\(\\Omega\\subseteq\\mathbb C\\), for a single analytic Yang–Baxter family on the common support \\(F_k\\) to have \\(W_{p_0,r_0}=Q_0\\) for some \\(p_0,r_0\\in\\Omega\\)?",
+      "title": "Ortega–Peña-Ancavil Question 5.2 on the Yang–Baxter obstruction for straight hard-square blocks"
+    },
+    "zh": {
+      "contribution": "本目标将问题 5.2 的直线水平分块部分写成全称的非存在命题，明确容许面、角因子、全纯性、谱参数恒等式及分块权重在参数对处的特化。",
+      "credit": "Gabriel Ortega 与 Eliecer Peña-Ancavil 提出问题 5.2，并给出两格点分块的推论 4.2。TrureTuring 贡献者在提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 的 HardSquareStraightBlockObstruction.result 中证明了本条目的直线分块推广。",
+      "motivation": "将水平连续格点组成长块保留硬方块模型的构型权重。原题询问增加块长后，能否构造一个在 Yang–Baxter 方程三个位置均使用共同支撑的解析族。",
+      "statement": "推论 4.2 的非存在结论是否对每个长度 \\(k\\ge 3\\) 的直线水平分块仍成立？\n\n令 \\(S_k\\) 为长度 \\(k\\) 且没有相邻两个 \\(1\\) 的二进制词集合。将分块面写成 \\([a,b;c,d]\\)，其中 \\(a,b\\) 在上行，\\(c,d\\) 在下行，四个块均属于 \\(S_k\\)。若每一行左块的末位与右块的首位不同时为 \\(1\\)，且每一列上下两块的对应位不同时为 \\(1\\)，则该面容许。记容许面集合为 \\(F_k\\)，词 \\(s\\) 中 \\(1\\) 的个数为 \\(n(s)\\)。\n\n任取 \\(A,B,C,D\\in\\mathbb C^\\times\\)，定义硬方块模型的分块权重\n\\[\nQ_0[a,b;c,d]=A^{n(a)}B^{n(b)}C^{n(c)}D^{n(d)}\n\\quad\\text{于 }F_k,\n\\]\n并在 \\(F_k\\) 外延拓为零。对任意连通开域 \\(\\Omega\\subseteq\\mathbb C\\)，是否都不存在以 \\(F_k\\) 为共同支撑、且在某一参数对 \\(p_0,r_0\\in\\Omega\\) 处满足 \\(W_{p_0,r_0}=Q_0\\) 的单一解析 Yang–Baxter 族？",
+      "title": "Ortega–Peña-Ancavil 问题 5.2：直线水平分块的硬方块 Yang–Baxter 障碍"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-145710-B3D7-OrtegaPenaAncavilHardSquareStraightBlocks",
+  "review_scope": {
+    "boundary_cases": "Width three and both parities of larger widths are included. Parameters and boundary heights may repeat. The specialization must occur inside the open domain.",
+    "correspondence": {
+      "conclusion": "For every permitted width, four corner factors and domain, no family with those properties specializes to the blocked hard-square face at an ordered pair in the domain.",
+      "correspondence": "The six ordered boundary heights and both internal sums follow Eq. (2.2). The same W supplies W(p,q), W(p,r) and W(q,r). Hartogs’ theorem identifies the two slice conditions with joint holomorphy on the open product domain.",
+      "definitions": "Admissible binary words of length k have no adjacent occupied sites. Two ordered seams and two coordinatewise vertical tests define the legal faces. Eq. (4.1) extends by counting the occupied sites in each corner word.",
+      "hypotheses": "The length is at least three, the corner factors are complex units, and the spectral domain is connected and open. One holomorphic family vanishes off the common support and satisfies the scalar face identity for every ordered spectral triple.",
+      "reviewer": "site-review-jfD9UKD0_V1mBtvcfxYPw6QsGhR3zuw_Y-zAUSlUKT4",
+      "scope": "This target covers straight horizontal blocks with common support. The mixed-support first question of 5.2, the arbitrary-shape clause and the hidden-height question have separate coordinates in §5.",
+      "source_statement": "ArXiv:2611.06780v1, §5, Question 5.2, printed p. 21, asks whether Corollary 4.2 extends to blocks of k ≥ 3 sites. This target takes the straight horizontal extension of §4.1 on printed pp. 18–19."
+    },
+    "dependencies": "The paper correspondence uses §2.1, Eq. (2.2) and Definition 2.2, and §4.1, Eq. (4.1) and Corollary 4.2. Hartogs’ theorem gives the equivalence of the two holomorphy presentations.",
+    "domains": "Widths are natural numbers, height words form a finite alphabet, and spectral variables lie in the same connected open subset of ℂ. The corners and triple factors are complex units.",
+    "nonvacuity": "Each width admits an all-empty face of weight one and words with one occupied position. The corner factors may all be one and the parameter domain may be ℂ.",
+    "preparer": "site-publication-f277a740da3d60b8e46d7dbd179ad0ab5fb7a625",
+    "reviewer": "site-review-jfD9UKD0_V1mBtvcfxYPw6QsGhR3zuw_Y-zAUSlUKT4",
+    "source_sha256": "f6051e28af73f311285ab66d57e4d909a1f73c001cbd1a3a4b34dcbfb433e149",
+    "target_digest": "812f865895de4f298b1a6e09a414d46bf4a6e55a264676029d1062c78b8b45b0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gabriel Ortega",
+      "Eliecer Peña-Ancavil"
+    ],
+    "locator": "arXiv:2611.06780v1, §5, Question 5.2, final sentence, “Does Corollary 4.2 extend to blocks of k ≥ 3 sites”, specialized to straight horizontal blocks (printed p. 21).",
+    "path": "README.md",
+    "prior_credit": "Ortega and Peña-Ancavil proved the two-site case in Corollary 4.2 and asked about larger blocks in Question 5.2. The TrureTuring contributors prove the common-support nonexistence conclusion for every straight horizontal length k ≥ 3 in HardSquareStraightBlockObstruction.result.",
+    "revision": "f277a740da3d60b8e46d7dbd179ad0ab5fb7a625",
+    "sha256": "f6051e28af73f311285ab66d57e4d909a1f73c001cbd1a3a4b34dcbfb433e149"
+  },
+  "source_digest": "f6051e28af73f311285ab66d57e4d909a1f73c001cbd1a3a4b34dcbfb433e149",
+  "sources": {
+    "README.md": {
+      "sha256": "f6051e28af73f311285ab66d57e4d909a1f73c001cbd1a3a4b34dcbfb433e149"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Analytic.IsolatedZeros\nimport Mathlib.Analysis.Complex.CauchyIntegral\nimport Mathlib.Data.Fintype.EquivFin\nimport Mathlib.Data.Fintype.Pi\n\nopen scoped BigOperators\n\n/-- Binary heights with no adjacent occupied sites. -/\nabbrev StraightHardSquare.Word (k : ℕ) :=\n  {w : Fin k → Bool //\n    ∀ i j : Fin k, j.val = i.val + 1 → ¬ (w i = true ∧ w j = true)}\n\nopen StraightHardSquare\n\nnoncomputable instance StraightHardSquare.wordFintype (k : ℕ) : Fintype (Word k) :=\n  Fintype.ofFinite _\n\n/-- Face weights with arguments in top-left, top-right, bottom-left, bottom-right order. -/\nabbrev StraightHardSquare.Weight (k : ℕ) := Word k → Word k → Word k → Word k → ℂ\n\n/-- Compatibility across the seam from the last site of the left block to the first\nsite of the right block. -/\ndef StraightHardSquare.H {k : ℕ} (s t : Word k) : Prop :=\n  ∀ i j : Fin k, i.val + 1 = k → j.val = 0 → ¬ (s.val i = true ∧ t.val j = true)\n\n/-- Vertical compatibility at each corresponding site. -/\ndef StraightHardSquare.V {k : ℕ} (s t : Word k) : Prop :=\n  ∀ i : Fin k, ¬ (s.val i = true ∧ t.val i = true)\n\n/-- The legal configurations of the two-by-`2k` rectangle. -/\ndef StraightHardSquare.FaceSupport {k : ℕ} (a b c d : Word k) : Prop :=\n  H a b ∧ H c d ∧ V a c ∧ V b d\n\n/-- Weights are zero outside the common support. -/\ndef StraightHardSquare.Supported {k : ℕ} (T : Weight k) : Prop :=\n  ∀ a b c d, ¬ FaceSupport a b c d → T a b c d = 0\n\n/-- Number of occupied sites of a height. -/\ndef StraightHardSquare.occ {k : ℕ} (w : Word k) : ℕ :=\n  ∑ i : Fin k, (w.val i).toNat\n\n/-- The blocked hard-square weight of equation (4.1), extended by zero. -/\nnoncomputable def StraightHardSquare.blocked {k : ℕ} (A B C D : ℂˣ) : Weight k := by\n  classical\n  exact fun a b c d =>\n    if FaceSupport a b c d then\n      (A : ℂ) ^ occ a * (B : ℂ) ^ occ b * (C : ℂ) ^ occ c * (D : ℂ) ^ occ d\n    else 0\n\n/-- Equation (2.2) at the ordered boundary `(a,b,c,d,e,f)`. -/\ndef StraightHardSquare.EqAt {k : ℕ} (P Q R : Weight k) (ρ : ℂˣ) (a b c d e f : Word k) : Prop :=\n  (∑ g : Word k, P f g a b * Q e d f g * R d c g b) =\n    (ρ : ℂ) * (∑ g : Word k, R e g f a * Q g c a b * P e d g c)\n\n/-- A separately holomorphic family satisfying the source identity and containing the\nblocked weight at an ordered parameter pair. -/\ndef StraightHardSquare.HasFamily (k : ℕ) (Ω : Set ℂ) (target : Weight k) : Prop :=\n  ∃ W : ℂ → ℂ → Weight k,\n    (∀ u ∈ Ω, ∀ v ∈ Ω, Supported (W u v)) ∧\n    (∀ u ∈ Ω, ∀ a b c d : Word k,\n      DifferentiableOn ℂ (fun v => W u v a b c d) Ω) ∧\n    (∀ v ∈ Ω, ∀ a b c d : Word k,\n      DifferentiableOn ℂ (fun u => W u v a b c d) Ω) ∧\n    (∀ p ∈ Ω, ∀ q ∈ Ω, ∀ r ∈ Ω,\n      ∃ ρ : ℂˣ, ∀ a b c d e f : Word k,\n        EqAt (W p q) (W p r) (W q r) ρ a b c d e f) ∧\n    (∃ p ∈ Ω, ∃ r ∈ Ω, W p r = target)\n\n/-- Ortega–Peña-Ancavil Question 5.2 for straight horizontal blocks with common support. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ), 3 ≤ k → ∀ (A B C D : ℂˣ) (Ω : Set ℂ),\n    IsOpen Ω → IsConnected Ω →\n      ¬ StraightHardSquare.HasFamily k Ω (StraightHardSquare.blocked A B C D)\n",
+    "state": "preparing",
+    "target_digest": "812f865895de4f298b1a6e09a414d46bf4a6e55a264676029d1062c78b8b45b0"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "将格点精确重组为更长的水平块，能否得到经过硬方块权重且采用共同支撑的 Yang–Baxter 族？块长增加时，容许的高度和 Yang–Baxter 方程中参与求和的内部高度也随之增加。"
         }
       },
+      "review": {
+        "boundary_cases": "Width three and both parities of larger widths are included. Parameters and boundary heights may repeat. The specialization must occur inside the open domain.",
+        "correspondence": {
+          "conclusion": "For every permitted width, four corner factors and domain, no family with those properties specializes to the blocked hard-square face at an ordered pair in the domain.",
+          "correspondence": "The six ordered boundary heights and both internal sums follow Eq. (2.2). The same W supplies W(p,q), W(p,r) and W(q,r). Hartogs’ theorem identifies the two slice conditions with joint holomorphy on the open product domain.",
+          "definitions": "Admissible binary words of length k have no adjacent occupied sites. Two ordered seams and two coordinatewise vertical tests define the legal faces. Eq. (4.1) extends by counting the occupied sites in each corner word.",
+          "hypotheses": "The length is at least three, the corner factors are complex units, and the spectral domain is connected and open. One holomorphic family vanishes off the common support and satisfies the scalar face identity for every ordered spectral triple.",
+          "reviewer": "site-review-jfD9UKD0_V1mBtvcfxYPw6QsGhR3zuw_Y-zAUSlUKT4",
+          "scope": "This target covers straight horizontal blocks with common support. The mixed-support first question of 5.2, the arbitrary-shape clause and the hidden-height question have separate coordinates in §5.",
+          "source_statement": "ArXiv:2611.06780v1, §5, Question 5.2, printed p. 21, asks whether Corollary 4.2 extends to blocks of k ≥ 3 sites. This target takes the straight horizontal extension of §4.1 on printed pp. 18–19."
+        },
+        "dependencies": "The paper correspondence uses §2.1, Eq. (2.2) and Definition 2.2, and §4.1, Eq. (4.1) and Corollary 4.2. Hartogs’ theorem gives the equivalence of the two holomorphy presentations.",
+        "domains": "Widths are natural numbers, height words form a finite alphabet, and spectral variables lie in the same connected open subset of ℂ. The corners and triple factors are complex units.",
+        "evidence": {
+          "audit_sha256": "8de3b7c3885adcf5eae5c297ae08690ba3bb056987f936df2a2f18453f44bc51",
+          "owner_pull_request": 1,
+          "proposal_sha256": "616c245c4f27676ab12ac819377e92ec224b7d63ac58a9ee0662e1d5d9197083"
+        },
+        "nonvacuity": "Each width admits an all-empty face of weight one and words with one occupied position. The corner factors may all be one and the parameter domain may be ℂ.",
+        "preparer": "site-publication-f277a740da3d60b8e46d7dbd179ad0ab5fb7a625",
+        "reviewer": "site-review-jfD9UKD0_V1mBtvcfxYPw6QsGhR3zuw_Y-zAUSlUKT4",
+        "source_sha256": "f6051e28af73f311285ab66d57e4d909a1f73c001cbd1a3a4b34dcbfb433e149",
+        "target_digest": "812f865895de4f298b1a6e09a414d46bf4a6e55a264676029d1062c78b8b45b0"
+      },
       "source": {
         "authors": [
           "Gabriel Ortega",
@@ -35,7 +59,7 @@
         "revision": "f277a740da3d60b8e46d7dbd179ad0ab5fb7a625",
         "sha256": "f6051e28af73f311285ab66d57e4d909a1f73c001cbd1a3a4b34dcbfb433e149"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "812f865895de4f298b1a6e09a414d46bf4a6e55a264676029d1062c78b8b45b0"
     }
   }
