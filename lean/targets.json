@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-145710-B3D7-OrtegaPenaAncavilHardSquareStraightBlocks",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the nonexistence conclusion of Corollary 4.2 extend to straight horizontal blocks of every length \\(k\\ge 3\\)?\n\nLet \\(S_k\\) be the binary words of length \\(k\\) with no consecutive ones. Write a blocked face \\([a,b;c,d]\\) with top row \\(a,b\\) and bottom row \\(c,d\\), where \\(a,b,c,d\\in S_k\\). It is admissible if the last bit of each left block and the first bit of the block to its right are never both one, and corresponding bits in each column of blocks are never both one. Write \\(F_k\\) for this set of faces and \\(n(s)\\) for the number of ones in a word \\(s\\).\n\nFor arbitrary \\(A,B,C,D\\in\\mathbb C^\\times\\), define the blocked hard-square weight by\n\\[\nQ_0[a,b;c,d]=A^{n(a)}B^{n(b)}C^{n(c)}D^{n(d)}\n\\quad\\text{on }F_k,\n\\]\nextended by zero outside \\(F_k\\). Must it be impossible, on every connected open domain \\(\\Omega\\subseteq\\mathbb C\\), for a single analytic Yang–Baxter family on the common support \\(F_k\\) to have \\(W_{p_0,r_0}=Q_0\\) for some \\(p_0,r_0\\in\\Omega\\)?",
+          "title": "Ortega–Peña-Ancavil Question 5.2 on the Yang–Baxter obstruction for straight hard-square blocks",
+          "value": "The question tests whether exact regrouping into longer horizontal blocks can produce a common-support Yang–Baxter family through hard squares. The set of admissible heights and hence the sum over internal heights grow with the block length."
+        },
+        "zh": {
+          "statement": "推论 4.2 的非存在结论是否对每个长度 \\(k\\ge 3\\) 的直线水平分块仍成立？\n\n令 \\(S_k\\) 为长度 \\(k\\) 且没有相邻两个 \\(1\\) 的二进制词集合。将分块面写成 \\([a,b;c,d]\\)，其中 \\(a,b\\) 在上行，\\(c,d\\) 在下行，四个块均属于 \\(S_k\\)。若每一行左块的末位与右块的首位不同时为 \\(1\\)，且每一列上下两块的对应位不同时为 \\(1\\)，则该面容许。记容许面集合为 \\(F_k\\)，词 \\(s\\) 中 \\(1\\) 的个数为 \\(n(s)\\)。\n\n任取 \\(A,B,C,D\\in\\mathbb C^\\times\\)，定义硬方块模型的分块权重\n\\[\nQ_0[a,b;c,d]=A^{n(a)}B^{n(b)}C^{n(c)}D^{n(d)}\n\\quad\\text{于 }F_k,\n\\]\n并在 \\(F_k\\) 外延拓为零。对任意连通开域 \\(\\Omega\\subseteq\\mathbb C\\)，是否都不存在以 \\(F_k\\) 为共同支撑、且在某一参数对 \\(p_0,r_0\\in\\Omega\\) 处满足 \\(W_{p_0,r_0}=Q_0\\) 的单一解析 Yang–Baxter 族？",
+          "title": "Ortega–Peña-Ancavil 问题 5.2：直线水平分块的硬方块 Yang–Baxter 障碍",
+          "value": "将格点精确重组为更长的水平块，能否得到经过硬方块权重且采用共同支撑的 Yang–Baxter 族？块长增加时，容许的高度和 Yang–Baxter 方程中参与求和的内部高度也随之增加。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gabriel Ortega",
+          "Eliecer Peña-Ancavil"
+        ],
+        "locator": "arXiv:2611.06780v1, §5, Question 5.2, final sentence, “Does Corollary 4.2 extend to blocks of k ≥ 3 sites”, specialized to straight horizontal blocks (printed p. 21).",
+        "path": "README.md",
+        "prior_credit": "Ortega and Peña-Ancavil proved the two-site case in Corollary 4.2 and asked about larger blocks in Question 5.2. The TrureTuring contributors prove the common-support nonexistence conclusion for every straight horizontal length k ≥ 3 in HardSquareStraightBlockObstruction.result.",
+        "revision": "f277a740da3d60b8e46d7dbd179ad0ab5fb7a625",
+        "sha256": "f6051e28af73f311285ab66d57e4d909a1f73c001cbd1a3a4b34dcbfb433e149"
+      },
+      "state": "preparing",
+      "target_digest": "812f865895de4f298b1a6e09a414d46bf4a6e55a264676029d1062c78b8b45b0"
+    }
+  }
 }
